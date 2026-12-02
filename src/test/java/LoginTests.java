@@ -50,6 +50,32 @@ public class LoginTests extends TestBase {
 
     @Test
 
+    public void AuthorizationWithMinLoginRequiredTest () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("us");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+
+        $("[data-testid=error-message]").shouldHave(text("Login must be at least 3 characters"));
+    }
+
+    @Test
+
+    public void AuthorizationWithMinPassRequiredTest () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("passw");
+        $("[data-testid=submit-button]").click();
+
+        $("[data-testid=error-message]").shouldHave(text("Password must be at least 6 characters"));
+    }
+
+    @Test
+
     public void AuthorizationWithoutPasswordTest () {
 
         open("/login.html");
