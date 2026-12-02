@@ -20,7 +20,6 @@ public class LoginTests extends TestBase {
         $("[data-testid=submit-button]").click();
 
         $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
-
     }
 
 
@@ -34,6 +33,56 @@ public class LoginTests extends TestBase {
         $("[data-testid=password-input]").setValue("password1").pressEnter();
 
         $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
+    }
+
+    @Test
+
+    public void CheckAuthorizationWithoutLogin () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+
+        $("[data-testid=error-message]").shouldHave(text("Login is required (minimum 3 characters)"));
+    }
+
+    @Test
+
+    public void CheckAuthorizationWithoutPassword () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
+    }
+
+    @Test
+
+    public void CheckAuthorizationWitWrongPassword () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("password2");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
+    }
+
+    @Test
+
+    public void CheckAuthorizationWitWrongLogin () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("user2");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
 
     }
+
 }
