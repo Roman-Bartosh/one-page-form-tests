@@ -62,7 +62,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void AuthorizationWitWrongPasswordTest () {
+    public void AuthorizationWithWrongPasswordTest () {
 
         open("/login.html");
 
