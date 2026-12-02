@@ -11,7 +11,7 @@ public class LoginTests extends TestBase {
 
 
     @Test
-    public void SuccessfulLogin () {
+    public void SuccessfulAuthorization() {
 
         open("/login.html");
 
@@ -25,7 +25,7 @@ public class LoginTests extends TestBase {
 
     @Test
     //@Disabled("Login with PressEnter is not implemented yet")
-     public void SuccessfulLoginWithPressEnter () {
+     public void SuccessfulAuthorizationWithPressEnter () {
 
         open("/login.html");
 
@@ -37,7 +37,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void CheckAuthorizationWithoutLogin () {
+    public void AuthorizationWithoutLoginTest () {
 
         open("/login.html");
 
@@ -50,7 +50,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void CheckAuthorizationWithoutPassword () {
+    public void AuthorizationWithoutPasswordTest () {
 
         open("/login.html");
 
@@ -62,7 +62,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void CheckAuthorizationWitWrongPassword () {
+    public void AuthorizationWitWrongPasswordTest () {
 
         open("/login.html");
 
@@ -74,7 +74,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void CheckAuthorizationWitWrongLogin () {
+    public void CheckAuthorizationWitWrongLoginTest () {
 
         open("/login.html");
 
