@@ -8,7 +8,7 @@ import static com.codeborne.selenide.Selenide.*;
 public class LogoutTests extends TestBase {
     @Test
     @Disabled ("Bad practice - long E2E test, split atomic")
-    public void SuccessfulLogoutTest() {
+    public void successfulLogoutTest() {
         open("/login.html");
 
         $("[data-testid=login-input]").setValue("user1");
@@ -26,7 +26,7 @@ public class LogoutTests extends TestBase {
 
     }
     @Test
-    public void SuccessfulLogoutTestWithLocalStorageAuth() {
+    public void successfulLogoutTestWithLocalStorageAuth() {
         open("/login.html");
         localStorage().setItem("authUser", "user1");
         open("/login.html");

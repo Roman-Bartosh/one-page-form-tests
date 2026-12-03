@@ -12,7 +12,7 @@ public class LoginTests extends TestBase {
 
 
     @Test
-    public void SuccessfulAuthorization() {
+    public void successfulAuthorization() {
 
         open("/login.html");
         $("[data-testid=login-form-title]").shouldHave(text("Login Form"));
@@ -28,7 +28,7 @@ public class LoginTests extends TestBase {
 
     @Test
     //@Disabled("Login with PressEnter is not implemented yet")
-     public void SuccessfulAuthorizationWithPressEnter () {
+     public void successfulAuthorizationWithPressEnter () {
 
         open("/login.html");
 
@@ -40,7 +40,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void EmptyLoginAuthorizationTest () {
+    public void emptyLoginAuthorizationTest () {
 
         open("/login.html");
 
@@ -52,7 +52,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void EmptyPasswordAuthorizationTest () {
+    public void emptyPasswordAuthorizationTest () {
 
         open("/login.html");
 
@@ -64,7 +64,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void ShortLoginAuthorizationTest () {
+    public void shortLoginAuthorizationTest () {
 
         open("/login.html");
 
@@ -77,7 +77,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void ShortPasswordAuthorizationTest () {
+    public void shortPasswordAuthorizationTest () {
 
         open("/login.html");
 
@@ -90,7 +90,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void WrongLoginAuthorizationTest () {
+    public void wrongLoginAuthorizationTest () {
 
         open("/login.html");
 
@@ -103,7 +103,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void WrongPasswordAuthorizationTest () {
+    public void wrongPasswordAuthorizationTest () {
 
         open("/login.html");
 
@@ -115,7 +115,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void EmptyFieldAuthorizationTest () {
+    public void emptyFieldAuthorizationTest () {
 
         open("/login.html");
 
