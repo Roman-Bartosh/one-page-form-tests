@@ -22,7 +22,6 @@ public class LoginTests extends TestBase {
         $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
     }
 
-
     @Test
     //@Disabled("Login with PressEnter is not implemented yet")
      public void SuccessfulAuthorizationWithPressEnter () {
@@ -37,11 +36,10 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void AuthorizationWithoutLoginTest () {
+    public void EmptyLoginAuthorizationTest () {
 
         open("/login.html");
 
-        $("[data-testid=login-input]").setValue("");
         $("[data-testid=password-input]").setValue("password1");
         $("[data-testid=submit-button]").click();
 
@@ -50,7 +48,19 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void AuthorizationWithMinLoginRequiredTest () {
+    public void EmptyPasswordAuthorizationTest () {
+
+        open("/login.html");
+
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=submit-button]").click();
+
+        $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
+    }
+
+    @Test
+
+    public void ShortLoginAuthorizationTest () {
 
         open("/login.html");
 
@@ -63,7 +73,7 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void AuthorizationWithMinPassRequiredTest () {
+    public void ShortPasswordAuthorizationTest () {
 
         open("/login.html");
 
@@ -76,19 +86,20 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void AuthorizationWithoutPasswordTest () {
+    public void WrongLoginAuthorizationTest () {
 
         open("/login.html");
 
-        $("[data-testid=login-input]").setValue("user1");
-        $("[data-testid=password-input]").setValue("");
+        $("[data-testid=login-input]").setValue("user2");
+        $("[data-testid=password-input]").setValue("password1");
         $("[data-testid=submit-button]").click();
-        $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
+        $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
+
     }
 
     @Test
 
-    public void AuthorizationWithWrongPasswordTest () {
+    public void WrongPasswordAuthorizationTest () {
 
         open("/login.html");
 
@@ -100,15 +111,12 @@ public class LoginTests extends TestBase {
 
     @Test
 
-    public void CheckAuthorizationWitWrongLoginTest () {
+    public void EmptyFieldAuthorizationTest () {
 
         open("/login.html");
 
-        $("[data-testid=login-input]").setValue("user2");
-        $("[data-testid=password-input]").setValue("password1");
         $("[data-testid=submit-button]").click();
-        $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
-
+        $("[data-testid=error-message]").shouldHave(text("Login and password are required (minimum 3 and 6 characters)"));
     }
 
 }
